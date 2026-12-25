@@ -20,6 +20,7 @@ class Bot {
     this.handled = new Set();
     this.messages = [];
     this.waiters = [];
+    this.memory = new Map(); // suites mémorisées, comme le ferait un joueur
   }
 
   async open() {
@@ -38,6 +39,7 @@ class Bot {
     if (msg.type === 'joined') { this.code = msg.code; this.token = msg.token; }
     if (msg.type === 'event' && msg.kind === 'fail') seen.fails += 1;
     if (msg.type === 'state') {
+      if (msg.state.task?.sequence) this.memory.set(msg.state.task.id, msg.state.task.sequence);
       this.state = msg.state;
       this.at = Date.now();
       checkSecrets(msg.state);
@@ -84,10 +86,12 @@ class Bot {
       const odd = task.cells.findIndex((c) => counts.get(c) === 1);
       act({ cell: fail ? (odd + 1) % task.cells.length : odd });
     } else if (task.job === 'hacker') {
-      assert.ok(task.sequence, 'la suite doit être montrée au début');
-      const wrong = task.keys.find((k) => k !== task.sequence[0]);
+      // Interrompu par une réunion, le robot retape la suite vue auparavant.
+      const sequence = this.memory.get(task.id);
+      assert.ok(sequence, 'la suite doit avoir été montrée');
+      const wrong = task.keys.find((k) => k !== sequence[0]);
       await gameSleep(Math.max(0, task.show - elapsed()));
-      act({ sequence: fail ? [wrong, ...task.sequence.slice(1)] : task.sequence });
+      act({ sequence: fail ? [wrong, ...sequence.slice(1)] : sequence });
     } else if (task.job === 'electricien') {
       // L'ordre n'est visible que sur le téléphone d'un autre : il le « dicte ».
       let dictation;
