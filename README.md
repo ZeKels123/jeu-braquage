@@ -31,6 +31,13 @@ Ouvrez cette adresse sur le téléphone de l'hôte.
 Les parties sont gardées en mémoire : lancez **une seule instance**. Un redémarrage efface
 les parties en cours. L'hébergement doit accepter les WebSockets.
 
+### En un clic depuis GitHub (Render)
+
+[Déployer sur Render](https://render.com/deploy?repo=https://github.com/ZeKels123/jeu-braquage/tree/claude/dazzling-cori-czbe9a)
+
+La configuration est dans `render.yaml` (offre gratuite, région Francfort).
+Après fusion dans `main`, retirez `/tree/…` à la fin du lien.
+
 ### Hébergeur Node.js (Render, Railway…)
 
 1. Créez un « Web Service » à partir de ce dépôt.

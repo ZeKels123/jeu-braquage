@@ -1,0 +1,10 @@
+# Déploiement en un clic sur Render (voir README).
+services:
+  - type: web
+    name: le-braquage
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz

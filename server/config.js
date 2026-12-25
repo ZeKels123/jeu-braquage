@@ -15,7 +15,7 @@ export function loadConfig() {
     host: process.env.HOST || '0.0.0.0',
     durationSeconds: num('GAME_DURATION_SECONDS', 600, 60, 3600),
     // Adresse publique utilisée dans le QR code (ex. https://braquage.exemple.fr).
-    publicUrl: (process.env.PUBLIC_URL || '').replace(/\/+$/, ''),
+    publicUrl: (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, ''),
     tlsCert: process.env.TLS_CERT || '',
     tlsKey: process.env.TLS_KEY || '',
     // Accélère l'horloge du jeu, pour les tests uniquement.
